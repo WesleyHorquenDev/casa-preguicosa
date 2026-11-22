@@ -9,7 +9,7 @@
 </head>
 <body>
     <header class="topo">
-        <a class="marca" href="index.html"><img src="./assets/logo.png" alt="Logo da Casa Preguiçosa"></a>
+        <a class="marca" href="index.html"><img src="./assets/logo.png" alt="Logo da Casa Preguiçosa" width="100" height="100"></a>
         <a class="botao botao-contorno" href="admin.html">Admin</a>
     </header>
 
@@ -28,11 +28,27 @@
 
             </div>
         </section>
+    
+        <footer class="rodape">
+            Projeto de estudo - HTML, CSS, JS/TS, Express e Firebase<br>
+            Alunos: Wesley Horquen, Antonio Arthur
+        </footer>
     </main>
 
-    <footer class="rodape">
-        Projeto de estudo - HTML, CSS, JS/TS, Express e Firebase<br>
-        Alunos: Wesley Horquen, Antonio Arthur
-    </footer>
+    <!-- Modelo de um cartao de produtos -->
+        <template id="modelo-produto">
+            <article class="produto">
+                <img class="produto-foto" alt="Imagem do produto">
+                <div class="produto-corpo">
+                    <h3 class="produto-nome"></h3>
+                    <p class="produto-descricao"></p>
+                    <div class="produto-rodape">
+                        <span class="preco"></span>
+                        <span class="etiqueta"></span>
+                    </div>
+                </div>
+            </article>
+        </template>
+    <script src="./js/index.js"></script>
 </body>
 </html>
