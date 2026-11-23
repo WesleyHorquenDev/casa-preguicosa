@@ -12,5 +12,76 @@
         <a class="botao botao-contorno" href="index.html">Ver a Loja</a>
     </header>
 
+    <main id="painel" class="painel">
+        <!-- Menu lateral: Cada opcao mostra uma das telas abaixo -->
+         <nav class="menu-lateral">
+            <button type="button" id="menu-listar" class="menu-opcao ativo">Listar Produtos</button>
+            <button type="button" id="menu-cadastrar" class="menu-opcao">Cadastrar produtos</button>
+         </nav>
+
+         <div class="painel-conteudo">
+            <!-- Mensagem de sucesso ou de erro aparecem aqui -->
+             <p id="mensagem" class="mensagem" hidden></p>
+
+             <!-- Tela 1: Listar Produtos -->
+            <section id="tela-lista">
+                <h2>Produtos Cadastrados</h2>
+                <p id="aviso" class="aviso">Carregando...</p>
+
+                <!-- As linhas sao colocadas aqui pelo javaScript -->
+                 <ul id="lista-produtos" class="lista-admin"></ul>
+            </section>
+
+            <!-- Tela 2: Tela de formulário (cadastrar/editar produtos) -->
+             <section id="tela-formulario" hidden>
+                <form id="form-produto" class="cartao formulario">
+                    <h2 id="titulo-form">Novo Produto</h2>
+
+                    <label for="nome">Nome</label>
+                    <input type="text" name="nome" id="nome" required maxlength="80">
+
+                    <label for="descricao">Descrição</label>
+                    <textarea name="descricao" id="descricao" rows="3" required maxlength="300"></textarea>
+
+                    <div class="duas-colunas">
+                        <div>
+                            <label for="preco">Preço</label>
+                            <input type="number" name="preco" id="preco" required min="0" step="0.01">
+                        </div>
+                        <div>
+                            <label for="quantidade">Quantidade</label>
+                            <input type="number" name="quantidade" id="quantidade" required min="0" step="1">
+                        </div>
+                    </div>
+                    <label for="fotoUrl">Link da Foto</label>
+                    <input type="url" name="fotoUrl" id="fotoUrl" placeholder="https://..." required>
+                    <p class="dica">Cole o endereço de uma imagem da internet.</p>
+
+                    <div class="acoes">
+                        <button type="submit" id="botao-salvar" class="botao">Cadastrar Produto</button>
+                        <button type="button" id="botao-cancelar" class="botao botao-contorno">Cancelar</button>
+                    </div>
+                </form>
+             </section>
+         </div>
+    </main>
+
+    <!-- Modelo de uma linha da lista. O JS copia este modela para cada produto -->
+     <template id="modelo-item">
+        <li class="item-admin">
+            <img class="item-foto">
+            <div class="item-admin-info">
+                <strong class="item-nome"></strong>
+                <span class="item-detalhes"></span>
+            </div>
+            <div class="item-admin-acoes">
+                <button type="button" class="botao botao-contorno botao-pequeno botao-editar">Editar</button>
+                <button type="button" class="botao botao-perigo botao-pequeno botao-excluir">Excluir</button>
+            </div>
+        </li>
+     </template>
+
+     <script src="./js/admin.js"></script>
+
 </body>
 </html>
