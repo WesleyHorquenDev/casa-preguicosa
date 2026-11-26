@@ -440,8 +440,10 @@ a:focus-visible {
 
 .painel-conteudo {
   min-width: 0; /* permite o conteúdo encolher em telas estreitas */
-  max-width: 860px;
+  max-width: 100%;
   padding: 32px 32px 56px;
+  /*display: flex;
+  justify-content: center;*/
 }
 
 .painel-conteudo h2 {

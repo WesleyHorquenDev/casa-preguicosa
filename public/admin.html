@@ -1,39 +1,47 @@
 <!DOCTYPE html>
-<html lang="PT-BR">
+<html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="./assets/logo.png">
     <title>Painel - Casa Preguiçosa</title>
     <link rel="stylesheet" href="./css/estilo.css">
 </head>
+
 <body>
     <header class="topo">
-        <a class="marca" href="index.html"><img src="./assets/logo.png" alt="Logo da Casa Preguiçosa" width="100" height="100"></a>
-        <a class="botao botao-contorno" href="index.html">Ver a Loja</a>
+        <a class="marca" href="index.html"><img src="./assets/logo.png" alt="Logo da Casa Preguiçosa" width="100"
+                height="100"></a>
+        <div class="topo-usuario">
+            <span id="email-usuario" class="texto-suave"></span>
+            <button type="button" id="botao-sair" class="botao botao-contorno">Sair</button>
+        </div>
     </header>
 
-    <main id="painel" class="painel">
+    <!-- O painel começa escondido e só aparece depois de confirmar o login -->
+    <main id="painel" class="painel" hidden>
         <!-- Menu lateral: Cada opcao mostra uma das telas abaixo -->
-         <nav class="menu-lateral">
+        <nav class="menu-lateral">
             <button type="button" id="menu-listar" class="menu-opcao ativo">Listar Produtos</button>
             <button type="button" id="menu-cadastrar" class="menu-opcao">Cadastrar produtos</button>
-         </nav>
+        </nav>
 
-         <div class="painel-conteudo">
+        <div class="painel-conteudo">
             <!-- Mensagem de sucesso ou de erro aparecem aqui -->
-             <p id="mensagem" class="mensagem" hidden></p>
+            <p id="mensagem" class="mensagem" hidden></p>
 
-             <!-- Tela 1: Listar Produtos -->
+            <!-- Tela 1: Listar Produtos -->
             <section id="tela-lista">
                 <h2>Produtos Cadastrados</h2>
                 <p id="aviso" class="aviso">Carregando...</p>
 
                 <!-- As linhas sao colocadas aqui pelo javaScript -->
-                 <ul id="lista-produtos" class="lista-admin"></ul>
+                <ul id="lista-produtos" class="lista-admin"></ul>
             </section>
 
             <!-- Tela 2: Tela de formulário (cadastrar/editar produtos) -->
-             <section id="tela-formulario" hidden>
+            <section id="tela-formulario" hidden>
                 <form id="form-produto" class="cartao formulario">
                     <h2 id="titulo-form">Novo Produto</h2>
 
@@ -62,12 +70,12 @@
                         <button type="button" id="botao-cancelar" class="botao botao-contorno">Cancelar</button>
                     </div>
                 </form>
-             </section>
-         </div>
+            </section>
+        </div>
     </main>
 
     <!-- Modelo de uma linha da lista. O JS copia este modela para cada produto -->
-     <template id="modelo-item">
+    <template id="modelo-item">
         <li class="item-admin">
             <img class="item-foto">
             <div class="item-admin-info">
@@ -79,9 +87,10 @@
                 <button type="button" class="botao botao-perigo botao-pequeno botao-excluir">Excluir</button>
             </div>
         </li>
-     </template>
+    </template>
 
-     <script src="./js/admin.js"></script>
+    <script type="module" src="./js/admin.js"></script>
 
 </body>
+
 </html>
