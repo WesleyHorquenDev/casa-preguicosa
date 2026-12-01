@@ -9,6 +9,12 @@ const port = 3000;
 app.use(express.json());  //Permite receber JSON no corpo das requisiçoes
 app.use(express.static("public"));  //Entrega as páginas HTMML, CSS, JS
 
+//Para que a rota funcione pela Vercel
+app.get("/", (req, res) => {
+    res.redirect("/index.html");  //Redireciona para a página inicial    
+});
+
+
 const produtos = db.collection("produtos");
 
 interface Produto {

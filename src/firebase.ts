@@ -6,7 +6,10 @@ import { cert, initializeApp } from "firebase-admin"
 import { getAuth } from "firebase-admin/auth";
 import { getFirestore } from "firebase-admin/firestore";
 
-const key = JSON.parse(readFileSync("./serviceAccountKey.json", "utf-8"));
+
+const key = process.env.FIREBASE_SERVICE_ACCONT
+    ? JSON.parse(process.env.FIREBASE_SERVICE_ACCONT)
+    : JSON.parse(readFileSync("./serviceAccountKey.json", "utf-8"));
 
 initializeApp({credential: cert(key)});
 

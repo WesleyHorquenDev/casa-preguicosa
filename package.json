@@ -9,6 +9,16 @@
     "start": "node dist/server.js",
     "verificar": "tsc --noEmit"
   },
+  
+  "engines": {
+    "node": "22.x"
+  },
+  "overrrides": {
+    "jwks-rsa": {
+      "jose": "4.15.9"
+    }
+  },
+
   "keywords": [],
   "author": "",
   "license": "ISC",
