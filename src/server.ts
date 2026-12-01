@@ -11,7 +11,7 @@ app.use(express.static("public"));  //Entrega as páginas HTMML, CSS, JS
 
 //Para que a rota funcione pela Vercel
 app.get("/", (req, res) => {
-    res.redirect("/index.html");  //Redireciona para a página inicial    
+    res.redirect("./index.html");  //Redireciona para a página inicial    
 });
 
 
